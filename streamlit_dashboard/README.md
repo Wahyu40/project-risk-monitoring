@@ -1,6 +1,7 @@
 # Project Risk Monitoring — Streamlit Dashboard
 
-Interactive dashboard built from the EDA result `project_risk_dashboard.csv`.
+Interactive dashboard built from the EDA result. The app loads
+`../project_risk_raw_dataset.csv` and applies cleaning/renaming in memory (`utils/data.py`).
 The visual style follows **Nimbus BI · Streamlit** (top navigation, global filter
 popover bound to URL query parameters, native metric cards, card headers) with
 the **Poppins** font and the same cream–red–green color template. All UI copy is
@@ -19,7 +20,7 @@ in English.
   `theme.py` (CSS, insight box, section/card headers).
 - `static/` — `logo-light.svg`, `icon.svg`.
 - `../.streamlit/config.toml` — Poppins theme + color palette (single source of truth, repo root).
-- `../project_risk_dashboard.csv` — data source.
+- `../project_risk_raw_dataset.csv` — raw data source (cleaned in memory on load).
 
 ## Run (using the virtual environment)
 From `D:\DS_DIGITALSKOLA\PM Porto`:

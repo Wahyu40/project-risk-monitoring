@@ -39,11 +39,8 @@ and is never uploaded to GitHub.
 │   ├── utils/                # data, charts, theme
 │   └── static/               # logo + icon SVG
 ├── .streamlit/config.toml    # Poppins + color theme (single source of truth)
-├── project_risk_dashboard.csv# cleaned & renamed dataset used by the app
-├── project_risk_raw_dataset.csv
-├── project_risk_clean.csv
+├── project_risk_raw_dataset.csv  # raw dataset; cleaned & renamed in memory by utils/data.py
 ├── PM_Porto_EDA_Risk_Analysis.ipynb
-├── PM_Porto_EDA_Cleaning_to_EDA.pptx
 └── requirements.txt
 ```
 
@@ -68,6 +65,10 @@ Or run the app from its subfolder:
 - Drill-down table with complexity progress bar, sorting, Project ID search, CSV export.
 
 ## Data
-Synthetic project-management dataset: 4,000 projects × 51 attributes, target `Risk_Level`
-(Low / Medium / High / Critical). See `PM_Porto_EDA_Risk_Analysis.ipynb` for the full
-cleaning → validation → univariate/bivariate/multivariate EDA workflow.
+Synthetic project-management dataset: 4,000 projects × 51 attributes,
+`project_risk_raw_dataset.csv` (target `Risk_Level`: Low / Medium / High / Critical).
+`streamlit_dashboard/utils/data.py` cleans and renames the raw columns in memory when the
+app loads (missing maturity values → Not Implemented, structural Tech Environment missing
+→ Not Applicable (non-IT), plus helper score columns), so no separate cleaned CSV is needed.
+See `PM_Porto_EDA_Risk_Analysis.ipynb` for the full cleaning → validation →
+univariate/bivariate/multivariate EDA workflow.

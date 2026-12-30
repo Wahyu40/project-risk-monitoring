@@ -8,7 +8,14 @@ import pandas as pd
 import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = BASE_DIR.parent / "project_risk_dashboard.csv"
+DATA_PATH = BASE_DIR.parent / "project_risk_raw_dataset.csv"
+
+# Raw feature names -> display names used across the app.
+COLUMN_RENAME = {
+    "Cross_Functional_Dependencies": "Cross-Functional Dependencies",
+    "Org_Process_Maturity": "Organizational Process Maturity",
+    "Tech_Environment_Stability": "Technology Environment Stability",
+}
 
 RISK_ORDER = ["Low", "Medium", "High", "Critical"]
 MATURITY_ORDER = ["Ad-hoc", "Managed", "Defined", "Optimizing"]
@@ -31,7 +38,26 @@ FILTER_KEYS = [spec[0] for spec in FILTER_SPECS]
 
 @st.cache_data(show_spinner="Loading dataset...")
 def load_raw() -> pd.DataFrame:
+    """Load raw dataset and apply the cleaning used by the dashboard in memory."""
     df = pd.read_csv(DATA_PATH)
+    df = df.rename(
+        columns={c: COLUMN_RENAME.get(c, c.replace("_", " ")) for c in df.columns}
+    )
+    df["Technology Environment Stability"] = df["Technology Environment Stability"].fillna(
+        "Not Applicable (non-IT)"
+    )
+    df["Change Control Maturity"] = df["Change Control Maturity"].fillna("Not Implemented")
+    df["Risk Management Maturity"] = df["Risk Management Maturity"].fillna("Not Implemented")
+    df["Risk Level Order"] = df["Risk Level"].map({"Low": 1, "Medium": 2, "High": 3, "Critical": 4})
+    df["Org Maturity Score"] = df["Organizational Process Maturity"].map(
+        {"Ad-hoc": 0, "Managed": 1, "Defined": 2, "Optimizing": 3}
+    )
+    df["Team Experience Score"] = df["Team Experience Level"].map(
+        {"Junior": 1, "Mixed": 2, "Senior": 3, "Expert": 4}
+    )
+    df["Technology Familiarity Score"] = df["Technology Familiarity"].map(
+        {"New": 1, "Familiar": 2, "Expert": 3}
+    )
     df["Risk Level"] = pd.Categorical(df["Risk Level"], categories=RISK_ORDER, ordered=True)
     return df
 
