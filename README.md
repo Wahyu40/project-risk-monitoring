@@ -14,8 +14,7 @@ This repository is ready and pre-configured for Streamlit Community Cloud:
 
 `requirements.txt`, `.streamlit/config.toml`, and `streamlit_app.py` are placed at the
 repository root so Streamlit Cloud installs dependencies, loads the Poppins theme, and
-finds the entrypoint automatically. The virtual environment (`.venv/`) is ignored by git
-and is never uploaded to GitHub.
+finds the entrypoint automatically.
 
 ## Dashboard Pages
 1. **Overview** — KPI summary, Risk Level distribution, composition by project type, average
