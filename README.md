@@ -7,14 +7,10 @@ top-navigation layout.
 ## Deploy on Streamlit Community Cloud
 This repository is ready and pre-configured for Streamlit Community Cloud:
 
-1. Open <https://share.streamlit.io/> and sign in with GitHub (`Wahyu40`).
-2. Click **Create app** → **Deploy a public app from GitHub** (or **Yup, I have an app**).
-3. Fill in:
-   - **Repository:** `Wahyu40/project-risk-monitoring`
-   - **Branch:** `main`
-   - **Main file path:** `streamlit_app.py`
-   - **App URL (optional):** `project-risk-monitoring` → `https://project-risk-monitoring.streamlit.app`
-4. Click **Deploy**. No secrets or environment variables are required.
+1. Open the prefilled deploy page (sign in with GitHub `Wahyu40` if asked):
+   <https://share.streamlit.io/deploy?repository=Wahyu40/project-risk-monitoring&branch=main&mainModule=streamlit_app.py>
+2. Confirm the form shows **Repository** `Wahyu40/project-risk-monitoring`, **Branch** `main`,
+   **Main file path** `streamlit_app.py`.
 
 `requirements.txt`, `.streamlit/config.toml`, and `streamlit_app.py` are placed at the
 repository root so Streamlit Cloud installs dependencies, loads the Poppins theme, and
