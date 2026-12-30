@@ -4,8 +4,22 @@ Interactive **Streamlit** dashboard and EDA project for monitoring project risk 
 4,000 projects. Built with **Poppins**, a cream–red–green palette, and a **Nimbus BI**-inspired
 top-navigation layout.
 
-## Live App
-- Streamlit Community Cloud: <https://project-risk-monitoring.streamlit.app/>
+## Deploy on Streamlit Community Cloud
+This repository is ready and pre-configured for Streamlit Community Cloud:
+
+1. Open <https://share.streamlit.io/> and sign in with GitHub (`Wahyu40`).
+2. Click **Create app** → **Deploy a public app from GitHub** (or **Yup, I have an app**).
+3. Fill in:
+   - **Repository:** `Wahyu40/project-risk-monitoring`
+   - **Branch:** `main`
+   - **Main file path:** `streamlit_app.py`
+   - **App URL (optional):** `project-risk-monitoring` → `https://project-risk-monitoring.streamlit.app`
+4. Click **Deploy**. No secrets or environment variables are required.
+
+`requirements.txt`, `.streamlit/config.toml`, and `streamlit_app.py` are placed at the
+repository root so Streamlit Cloud installs dependencies, loads the Poppins theme, and
+finds the entrypoint automatically. The virtual environment (`.venv/`) is ignored by git
+and is never uploaded to GitHub.
 
 ## Dashboard Pages
 1. **Overview** — KPI summary, Risk Level distribution, composition by project type, average
