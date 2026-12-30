@@ -1,0 +1,26 @@
+# Virtual environments (never commit)
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Streamlit / local secrets
+.streamlit/secrets.toml
+.streamlit/secrets.*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# External presentation template (not part of project output)
+Red and Green Retro Fun Creative Brief Presentation.pptx

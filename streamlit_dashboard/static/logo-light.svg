@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64">
+  <rect width="64" height="64" rx="14" fill="#D81919"/>
+  <rect x="14" y="32" width="9" height="18" rx="2" fill="#FBF6EC"/>
+  <rect x="27" y="24" width="9" height="26" rx="2" fill="#FBF6EC"/>
+  <rect x="40" y="14" width="9" height="36" rx="2" fill="#FBF6EC"/>
+  <text x="78" y="31" font-family="Poppins, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#1F1F1F">Project Risk Monitoring</text>
+  <text x="79" y="48" font-family="Poppins, Segoe UI, sans-serif" font-size="10.5" font-weight="500" letter-spacing="1.4" fill="#7A6C5D">PM PORTO</text>
+</svg>
