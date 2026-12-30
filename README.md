@@ -37,9 +37,8 @@ and is never uploaded to GitHub.
 │   ├── app.py                # Nimbus-style top nav, global URL-bound filters
 │   ├── views/                # 5 pages
 │   ├── utils/                # data, charts, theme
-│   ├── static/               # logo + icon SVG
-│   └── .streamlit/config.toml# Poppins + color theme
-├── .streamlit/config.toml    # root copy for Streamlit Cloud
+│   └── static/               # logo + icon SVG
+├── .streamlit/config.toml    # Poppins + color theme (single source of truth)
 ├── project_risk_dashboard.csv# cleaned & renamed dataset used by the app
 ├── project_risk_raw_dataset.csv
 ├── project_risk_clean.csv

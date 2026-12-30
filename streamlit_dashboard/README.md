@@ -18,7 +18,7 @@ in English.
 - `utils/` — `data.py` (load + filter + formatting), `charts.py` (Plotly),
   `theme.py` (CSS, insight box, section/card headers).
 - `static/` — `logo-light.svg`, `icon.svg`.
-- `.streamlit/config.toml` — Poppins theme + color palette (light theme).
+- `../.streamlit/config.toml` — Poppins theme + color palette (single source of truth, repo root).
 - `../project_risk_dashboard.csv` — data source.
 
 ## Run (using the virtual environment)
